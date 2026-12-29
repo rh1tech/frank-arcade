@@ -1,0 +1,257 @@
+/*
+ * frank-arcade — the TMNT board's ROM sets, after MAME's tmnt.cpp (BSD-3-Clause).
+ *
+ * Copyright (c) 2026 Mikhail Matveev <xtreme@rh1.tech>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+#include "tmnt.h"
+
+const rom_region_t tmnt_regions[R_COUNT] = {
+    [R_MAIN] = {"program", 0x60000},      [R_Z80] = {"sound program", 0x8000}, [R_TILES] = {"tiles", 0x100000},
+    [R_SPRITES] = {"sprites", 0x200000},  [R_PROMS] = {"PROMs", 0x200},        [R_K007232] = {"samples", 0x20000},
+    [R_UPD] = {"speech", 0x20000},        [R_TITLE] = {"title music", 0x80000},
+};
+
+static const rom_file_t tmnt_files[] = {
+    {"963-x23.j17", 0x20000, 0xa9549004, R_MAIN, 0, 1, 1, 0x0},
+    {"963-x24.k17", 0x20000, 0xe5cc9067, R_MAIN, 0, 1, 1, 0x1},
+    {"963-x21.j15", 0x10000, 0x5789cf92, R_MAIN, 0, 1, 1, 0x40000},
+    {"963-x22.k15", 0x10000, 0x0a74e277, R_MAIN, 0, 1, 1, 0x40001},
+    {"963e20.g13", 0x8000, 0x1692a6d6, R_Z80, 0, 1, 0, 0x0},
+    {"963a28.h27", 0x80000, 0xdb4769a8, R_TILES, 0, 2, 2, 0x0},
+    {"963a29.k27", 0x80000, 0x8069cd2e, R_TILES, 0, 2, 2, 0x2},
+    {"963a17.h4", 0x80000, 0xb5239a44, R_SPRITES, 0, 2, 2, 0x0},
+    {"963a15.k4", 0x80000, 0x1f324eed, R_SPRITES, 0, 2, 2, 0x2},
+    {"963a18.h6", 0x80000, 0xdd51adef, R_SPRITES, 0, 2, 2, 0x100000},
+    {"963a16.k6", 0x80000, 0xd4bd9984, R_SPRITES, 0, 2, 2, 0x100002},
+    {"963a30.g7", 0x100, 0xabd82680, R_PROMS, 0, 1, 0, 0x0},
+    {"963a31.g19", 0x100, 0xf8004a1c, R_PROMS, ROM_OPTIONAL, 1, 0, 0x100},
+    {"963a26.c13", 0x20000, 0xe2ac3063, R_K007232, 0, 1, 0, 0x0},
+    {"963a27.d18", 0x20000, 0x2dfd674b, R_UPD, 0, 1, 0, 0x0},
+    {"963a25.d5", 0x80000, 0xfca078c7, R_TITLE, 0, 1, 0, 0x0},
+};
+
+static const rom_file_t tmntu_files[] = {
+    {"963-r23.j17", 0x20000, 0xa7f61195, R_MAIN, 0, 1, 1, 0x0},
+    {"963-r24.k17", 0x20000, 0x661e056a, R_MAIN, 0, 1, 1, 0x1},
+    {"963-r21.j15", 0x10000, 0xde047bb6, R_MAIN, 0, 1, 1, 0x40000},
+    {"963-r22.k15", 0x10000, 0xd86a0888, R_MAIN, 0, 1, 1, 0x40001},
+    {"963e20.g13", 0x8000, 0x1692a6d6, R_Z80, 0, 1, 0, 0x0},
+    {"963a28.h27", 0x80000, 0xdb4769a8, R_TILES, 0, 2, 2, 0x0},
+    {"963a29.k27", 0x80000, 0x8069cd2e, R_TILES, 0, 2, 2, 0x2},
+    {"963a17.h4", 0x80000, 0xb5239a44, R_SPRITES, 0, 2, 2, 0x0},
+    {"963a15.k4", 0x80000, 0x1f324eed, R_SPRITES, 0, 2, 2, 0x2},
+    {"963a18.h6", 0x80000, 0xdd51adef, R_SPRITES, 0, 2, 2, 0x100000},
+    {"963a16.k6", 0x80000, 0xd4bd9984, R_SPRITES, 0, 2, 2, 0x100002},
+    {"963a30.g7", 0x100, 0xabd82680, R_PROMS, 0, 1, 0, 0x0},
+    {"963a31.g19", 0x100, 0xf8004a1c, R_PROMS, ROM_OPTIONAL, 1, 0, 0x100},
+    {"963a26.c13", 0x20000, 0xe2ac3063, R_K007232, 0, 1, 0, 0x0},
+    {"963a27.d18", 0x20000, 0x2dfd674b, R_UPD, 0, 1, 0, 0x0},
+    {"963a25.d5", 0x80000, 0xfca078c7, R_TITLE, 0, 1, 0, 0x0},
+};
+
+static const rom_file_t tmntua_files[] = {
+    {"963-n23.j17", 0x20000, 0x388c333f, R_MAIN, 0, 1, 1, 0x0},
+    {"963-n24.k17", 0x20000, 0xaf3efd63, R_MAIN, 0, 1, 1, 0x1},
+    {"963-j21.j15", 0x10000, 0x7bee9fe8, R_MAIN, 0, 1, 1, 0x40000},
+    {"963-j22.k15", 0x10000, 0x2efed09f, R_MAIN, 0, 1, 1, 0x40001},
+    {"963e20.g13", 0x8000, 0x1692a6d6, R_Z80, 0, 1, 0, 0x0},
+    {"963a28.h27", 0x80000, 0xdb4769a8, R_TILES, 0, 2, 2, 0x0},
+    {"963a29.k27", 0x80000, 0x8069cd2e, R_TILES, 0, 2, 2, 0x2},
+    {"963a17.h4", 0x80000, 0xb5239a44, R_SPRITES, 0, 2, 2, 0x0},
+    {"963a15.k4", 0x80000, 0x1f324eed, R_SPRITES, 0, 2, 2, 0x2},
+    {"963a18.h6", 0x80000, 0xdd51adef, R_SPRITES, 0, 2, 2, 0x100000},
+    {"963a16.k6", 0x80000, 0xd4bd9984, R_SPRITES, 0, 2, 2, 0x100002},
+    {"963a30.g7", 0x100, 0xabd82680, R_PROMS, 0, 1, 0, 0x0},
+    {"963a31.g19", 0x100, 0xf8004a1c, R_PROMS, ROM_OPTIONAL, 1, 0, 0x100},
+    {"963a26.c13", 0x20000, 0xe2ac3063, R_K007232, 0, 1, 0, 0x0},
+    {"963a27.d18", 0x20000, 0x2dfd674b, R_UPD, 0, 1, 0, 0x0},
+    {"963a25.d5", 0x80000, 0xfca078c7, R_TITLE, 0, 1, 0, 0x0},
+};
+
+static const rom_file_t tmntub_files[] = {
+    {"963-j23.j17", 0x20000, 0xf77314e2, R_MAIN, 0, 1, 1, 0x0},
+    {"963-j24.k17", 0x20000, 0x47f662d3, R_MAIN, 0, 1, 1, 0x1},
+    {"963-j21.j15", 0x10000, 0x7bee9fe8, R_MAIN, 0, 1, 1, 0x40000},
+    {"963-j22.k15", 0x10000, 0x2efed09f, R_MAIN, 0, 1, 1, 0x40001},
+    {"963e20.g13", 0x8000, 0x1692a6d6, R_Z80, 0, 1, 0, 0x0},
+    {"963a28.h27", 0x80000, 0xdb4769a8, R_TILES, 0, 2, 2, 0x0},
+    {"963a29.k27", 0x80000, 0x8069cd2e, R_TILES, 0, 2, 2, 0x2},
+    {"963a17.h4", 0x80000, 0xb5239a44, R_SPRITES, 0, 2, 2, 0x0},
+    {"963a15.k4", 0x80000, 0x1f324eed, R_SPRITES, 0, 2, 2, 0x2},
+    {"963a18.h6", 0x80000, 0xdd51adef, R_SPRITES, 0, 2, 2, 0x100000},
+    {"963a16.k6", 0x80000, 0xd4bd9984, R_SPRITES, 0, 2, 2, 0x100002},
+    {"963a30.g7", 0x100, 0xabd82680, R_PROMS, 0, 1, 0, 0x0},
+    {"963a31.g19", 0x100, 0xf8004a1c, R_PROMS, ROM_OPTIONAL, 1, 0, 0x100},
+    {"963a26.c13", 0x20000, 0xe2ac3063, R_K007232, 0, 1, 0, 0x0},
+    {"963a27.d18", 0x20000, 0x2dfd674b, R_UPD, 0, 1, 0, 0x0},
+    {"963a25.d5", 0x80000, 0xfca078c7, R_TITLE, 0, 1, 0, 0x0},
+};
+
+static const rom_file_t tmntuc_files[] = {
+    {"963-h23.j17", 0x20000, 0x718086e1, R_MAIN, 0, 1, 1, 0x0},
+    {"963-h24.k17", 0x20000, 0x2f7d66e1, R_MAIN, 0, 1, 1, 0x1},
+    {"963-h21.j15", 0x10000, 0x1944641e, R_MAIN, 0, 1, 1, 0x40000},
+    {"963-h22.k15", 0x10000, 0x50ce5512, R_MAIN, 0, 1, 1, 0x40001},
+    {"963e20.g13", 0x8000, 0x1692a6d6, R_Z80, 0, 1, 0, 0x0},
+    {"963a28.h27", 0x80000, 0xdb4769a8, R_TILES, 0, 2, 2, 0x0},
+    {"963a29.k27", 0x80000, 0x8069cd2e, R_TILES, 0, 2, 2, 0x2},
+    {"963a17.h4", 0x80000, 0xb5239a44, R_SPRITES, 0, 2, 2, 0x0},
+    {"963a15.k4", 0x80000, 0x1f324eed, R_SPRITES, 0, 2, 2, 0x2},
+    {"963a18.h6", 0x80000, 0xdd51adef, R_SPRITES, 0, 2, 2, 0x100000},
+    {"963a16.k6", 0x80000, 0xd4bd9984, R_SPRITES, 0, 2, 2, 0x100002},
+    {"963a30.g7", 0x100, 0xabd82680, R_PROMS, 0, 1, 0, 0x0},
+    {"963a31.g19", 0x100, 0xf8004a1c, R_PROMS, ROM_OPTIONAL, 1, 0, 0x100},
+    {"963a26.c13", 0x20000, 0xe2ac3063, R_K007232, 0, 1, 0, 0x0},
+    {"963a27.d18", 0x20000, 0x2dfd674b, R_UPD, 0, 1, 0, 0x0},
+    {"963a25.d5", 0x80000, 0xfca078c7, R_TITLE, 0, 1, 0, 0x0},
+};
+
+static const rom_file_t tmht_files[] = {
+    {"963-f23.j17", 0x20000, 0x9cb5e461, R_MAIN, 0, 1, 1, 0x0},
+    {"963-f24.k17", 0x20000, 0x2d902fab, R_MAIN, 0, 1, 1, 0x1},
+    {"963-f21.j15", 0x10000, 0x9fa25378, R_MAIN, 0, 1, 1, 0x40000},
+    {"963-f22.k15", 0x10000, 0x2127ee53, R_MAIN, 0, 1, 1, 0x40001},
+    {"963e20.g13", 0x8000, 0x1692a6d6, R_Z80, 0, 1, 0, 0x0},
+    {"963a28.h27", 0x80000, 0xdb4769a8, R_TILES, 0, 2, 2, 0x0},
+    {"963a29.k27", 0x80000, 0x8069cd2e, R_TILES, 0, 2, 2, 0x2},
+    {"963a17.h4", 0x80000, 0xb5239a44, R_SPRITES, 0, 2, 2, 0x0},
+    {"963a15.k4", 0x80000, 0x1f324eed, R_SPRITES, 0, 2, 2, 0x2},
+    {"963a18.h6", 0x80000, 0xdd51adef, R_SPRITES, 0, 2, 2, 0x100000},
+    {"963a16.k6", 0x80000, 0xd4bd9984, R_SPRITES, 0, 2, 2, 0x100002},
+    {"963a30.g7", 0x100, 0xabd82680, R_PROMS, 0, 1, 0, 0x0},
+    {"963a31.g19", 0x100, 0xf8004a1c, R_PROMS, ROM_OPTIONAL, 1, 0, 0x100},
+    {"963a26.c13", 0x20000, 0xe2ac3063, R_K007232, 0, 1, 0, 0x0},
+    {"963a27.d18", 0x20000, 0x2dfd674b, R_UPD, 0, 1, 0, 0x0},
+    {"963a25.d5", 0x80000, 0xfca078c7, R_TITLE, 0, 1, 0, 0x0},
+};
+
+static const rom_file_t tmhta_files[] = {
+    {"963-s23.j17", 0x20000, 0xb5af7eee, R_MAIN, 0, 1, 1, 0x0},
+    {"963-s24.k17", 0x20000, 0xbcb8ce8b, R_MAIN, 0, 1, 1, 0x1},
+    {"963-s21.j15", 0x10000, 0x0b88bfa6, R_MAIN, 0, 1, 1, 0x40000},
+    {"963-s22.k15", 0x10000, 0x44ce6d4b, R_MAIN, 0, 1, 1, 0x40001},
+    {"963e20.g13", 0x8000, 0x1692a6d6, R_Z80, 0, 1, 0, 0x0},
+    {"963a28.h27", 0x80000, 0xdb4769a8, R_TILES, 0, 2, 2, 0x0},
+    {"963a29.k27", 0x80000, 0x8069cd2e, R_TILES, 0, 2, 2, 0x2},
+    {"963a17.h4", 0x80000, 0xb5239a44, R_SPRITES, 0, 2, 2, 0x0},
+    {"963a15.k4", 0x80000, 0x1f324eed, R_SPRITES, 0, 2, 2, 0x2},
+    {"963a18.h6", 0x80000, 0xdd51adef, R_SPRITES, 0, 2, 2, 0x100000},
+    {"963a16.k6", 0x80000, 0xd4bd9984, R_SPRITES, 0, 2, 2, 0x100002},
+    {"963a30.g7", 0x100, 0xabd82680, R_PROMS, 0, 1, 0, 0x0},
+    {"963a31.g19", 0x100, 0xf8004a1c, R_PROMS, ROM_OPTIONAL, 1, 0, 0x100},
+    {"963a26.c13", 0x20000, 0xe2ac3063, R_K007232, 0, 1, 0, 0x0},
+    {"963a27.d18", 0x20000, 0x2dfd674b, R_UPD, 0, 1, 0, 0x0},
+    {"963a25.d5", 0x80000, 0xfca078c7, R_TITLE, 0, 1, 0, 0x0},
+};
+
+static const rom_file_t tmntj_files[] = {
+    {"963_223.j17", 0x20000, 0x0d34a5ff, R_MAIN, 0, 1, 1, 0x0},
+    {"963_224.k17", 0x20000, 0x2fd453f2, R_MAIN, 0, 1, 1, 0x1},
+    {"963_221.j15", 0x10000, 0xfa8e25fd, R_MAIN, 0, 1, 1, 0x40000},
+    {"963_222.k15", 0x10000, 0xca437a4f, R_MAIN, 0, 1, 1, 0x40001},
+    {"963e20.g13", 0x8000, 0x1692a6d6, R_Z80, 0, 1, 0, 0x0},
+    {"963a28.h27", 0x80000, 0xdb4769a8, R_TILES, 0, 2, 2, 0x0},
+    {"963a29.k27", 0x80000, 0x8069cd2e, R_TILES, 0, 2, 2, 0x2},
+    {"963a17.h4", 0x80000, 0xb5239a44, R_SPRITES, 0, 2, 2, 0x0},
+    {"963a15.k4", 0x80000, 0x1f324eed, R_SPRITES, 0, 2, 2, 0x2},
+    {"963a18.h6", 0x80000, 0xdd51adef, R_SPRITES, 0, 2, 2, 0x100000},
+    {"963a16.k6", 0x80000, 0xd4bd9984, R_SPRITES, 0, 2, 2, 0x100002},
+    {"963a30.g7", 0x100, 0xabd82680, R_PROMS, 0, 1, 0, 0x0},
+    {"963a31.g19", 0x100, 0xf8004a1c, R_PROMS, ROM_OPTIONAL, 1, 0, 0x100},
+    {"963a26.c13", 0x20000, 0xe2ac3063, R_K007232, 0, 1, 0, 0x0},
+    {"963a27.d18", 0x20000, 0x2dfd674b, R_UPD, 0, 1, 0, 0x0},
+    {"963a25.d5", 0x80000, 0xfca078c7, R_TITLE, 0, 1, 0, 0x0},
+};
+
+static const rom_file_t tmht2p_files[] = {
+    {"963-u23.j17", 0x20000, 0x58bec748, R_MAIN, 0, 1, 1, 0x0},
+    {"963-u24.k17", 0x20000, 0xdce87c8d, R_MAIN, 0, 1, 1, 0x1},
+    {"963-u21.j15", 0x10000, 0xabce5ead, R_MAIN, 0, 1, 1, 0x40000},
+    {"963-u22.k15", 0x10000, 0x4ecc8d6b, R_MAIN, 0, 1, 1, 0x40001},
+    {"963e20.g13", 0x8000, 0x1692a6d6, R_Z80, 0, 1, 0, 0x0},
+    {"963a28.h27", 0x80000, 0xdb4769a8, R_TILES, 0, 2, 2, 0x0},
+    {"963a29.k27", 0x80000, 0x8069cd2e, R_TILES, 0, 2, 2, 0x2},
+    {"963a17.h4", 0x80000, 0xb5239a44, R_SPRITES, 0, 2, 2, 0x0},
+    {"963a15.k4", 0x80000, 0x1f324eed, R_SPRITES, 0, 2, 2, 0x2},
+    {"963a18.h6", 0x80000, 0xdd51adef, R_SPRITES, 0, 2, 2, 0x100000},
+    {"963a16.k6", 0x80000, 0xd4bd9984, R_SPRITES, 0, 2, 2, 0x100002},
+    {"963a30.g7", 0x100, 0xabd82680, R_PROMS, 0, 1, 0, 0x0},
+    {"963a31.g19", 0x100, 0xf8004a1c, R_PROMS, ROM_OPTIONAL, 1, 0, 0x100},
+    {"963a26.c13", 0x20000, 0xe2ac3063, R_K007232, 0, 1, 0, 0x0},
+    {"963a27.d18", 0x20000, 0x2dfd674b, R_UPD, 0, 1, 0, 0x0},
+    {"963a25.d5", 0x80000, 0xfca078c7, R_TITLE, 0, 1, 0, 0x0},
+};
+
+static const rom_file_t tmht2pa_files[] = {
+    {"963-_23.j17", 0x20000, 0x8698061a, R_MAIN, 0, 1, 1, 0x0},
+    {"963-_24.k17", 0x20000, 0x4036c075, R_MAIN, 0, 1, 1, 0x1},
+    {"963-_21.j15", 0x10000, 0xddcc979c, R_MAIN, 0, 1, 1, 0x40000},
+    {"963-_22.k15", 0x10000, 0x71a38d27, R_MAIN, 0, 1, 1, 0x40001},
+    {"963e20.g13", 0x8000, 0x1692a6d6, R_Z80, 0, 1, 0, 0x0},
+    {"963a28.h27", 0x80000, 0xdb4769a8, R_TILES, 0, 2, 2, 0x0},
+    {"963a29.k27", 0x80000, 0x8069cd2e, R_TILES, 0, 2, 2, 0x2},
+    {"963a17.h4", 0x80000, 0xb5239a44, R_SPRITES, 0, 2, 2, 0x0},
+    {"963a15.k4", 0x80000, 0x1f324eed, R_SPRITES, 0, 2, 2, 0x2},
+    {"963a18.h6", 0x80000, 0xdd51adef, R_SPRITES, 0, 2, 2, 0x100000},
+    {"963a16.k6", 0x80000, 0xd4bd9984, R_SPRITES, 0, 2, 2, 0x100002},
+    {"963a30.g7", 0x100, 0xabd82680, R_PROMS, 0, 1, 0, 0x0},
+    {"963a31.g19", 0x100, 0xf8004a1c, R_PROMS, ROM_OPTIONAL, 1, 0, 0x100},
+    {"963a26.c13", 0x20000, 0xe2ac3063, R_K007232, 0, 1, 0, 0x0},
+    {"963a27.d18", 0x20000, 0x2dfd674b, R_UPD, 0, 1, 0, 0x0},
+    {"963a25.d5", 0x80000, 0xfca078c7, R_TITLE, 0, 1, 0, 0x0},
+};
+
+static const rom_file_t tmnt2pj_files[] = {
+    {"963-123.j17", 0x20000, 0x6a3527c9, R_MAIN, 0, 1, 1, 0x0},
+    {"963-124.k17", 0x20000, 0x2c4bfa15, R_MAIN, 0, 1, 1, 0x1},
+    {"963-121.j15", 0x10000, 0x4181b733, R_MAIN, 0, 1, 1, 0x40000},
+    {"963-122.k15", 0x10000, 0xc64eb5ff, R_MAIN, 0, 1, 1, 0x40001},
+    {"963e20.g13", 0x8000, 0x1692a6d6, R_Z80, 0, 1, 0, 0x0},
+    {"963a28.h27", 0x80000, 0xdb4769a8, R_TILES, 0, 2, 2, 0x0},
+    {"963a29.k27", 0x80000, 0x8069cd2e, R_TILES, 0, 2, 2, 0x2},
+    {"963a17.h4", 0x80000, 0xb5239a44, R_SPRITES, 0, 2, 2, 0x0},
+    {"963a15.k4", 0x80000, 0x1f324eed, R_SPRITES, 0, 2, 2, 0x2},
+    {"963a18.h6", 0x80000, 0xdd51adef, R_SPRITES, 0, 2, 2, 0x100000},
+    {"963a16.k6", 0x80000, 0xd4bd9984, R_SPRITES, 0, 2, 2, 0x100002},
+    {"963a30.g7", 0x100, 0xabd82680, R_PROMS, 0, 1, 0, 0x0},
+    {"963a31.g19", 0x100, 0xf8004a1c, R_PROMS, ROM_OPTIONAL, 1, 0, 0x100},
+    {"963a26.c13", 0x20000, 0xe2ac3063, R_K007232, 0, 1, 0, 0x0},
+    {"963a27.d18", 0x20000, 0x2dfd674b, R_UPD, 0, 1, 0, 0x0},
+    {"963a25.d5", 0x80000, 0xfca078c7, R_TITLE, 0, 1, 0, 0x0},
+};
+
+static const rom_file_t tmnt2po_files[] = {
+    {"tmnt123.j17", 0x20000, 0x2d905183, R_MAIN, 0, 1, 1, 0x0},
+    {"tmnt124.k17", 0x20000, 0xe0125352, R_MAIN, 0, 1, 1, 0x1},
+    {"tmnt21.j15", 0x10000, 0x12deeafb, R_MAIN, 0, 1, 1, 0x40000},
+    {"tmnt22.k15", 0x10000, 0xaec4f1c3, R_MAIN, 0, 1, 1, 0x40001},
+    {"963e20.g13", 0x8000, 0x1692a6d6, R_Z80, 0, 1, 0, 0x0},
+    {"963a28.h27", 0x80000, 0xdb4769a8, R_TILES, 0, 2, 2, 0x0},
+    {"963a29.k27", 0x80000, 0x8069cd2e, R_TILES, 0, 2, 2, 0x2},
+    {"963a17.h4", 0x80000, 0xb5239a44, R_SPRITES, 0, 2, 2, 0x0},
+    {"963a15.k4", 0x80000, 0x1f324eed, R_SPRITES, 0, 2, 2, 0x2},
+    {"963a18.h6", 0x80000, 0xdd51adef, R_SPRITES, 0, 2, 2, 0x100000},
+    {"963a16.k6", 0x80000, 0xd4bd9984, R_SPRITES, 0, 2, 2, 0x100002},
+    {"963a30.g7", 0x100, 0xabd82680, R_PROMS, 0, 1, 0, 0x0},
+    {"963a31.g19", 0x100, 0xf8004a1c, R_PROMS, ROM_OPTIONAL, 1, 0, 0x100},
+    {"963a26.c13", 0x20000, 0xe2ac3063, R_K007232, 0, 1, 0, 0x0},
+    {"963a27.d18", 0x20000, 0x2dfd674b, R_UPD, 0, 1, 0, 0x0},
+    {"963a25.d5", 0x80000, 0xfca078c7, R_TITLE, 0, 1, 0, 0x0},
+};
+
+const rom_set_t tmnt_sets[] = {
+    {"tmnt", "Teenage Mutant Ninja Turtles", "World 4 Players, version X", tmnt_files, sizeof tmnt_files / sizeof *tmnt_files},
+    {"tmntu", "Teenage Mutant Ninja Turtles", "US 4 Players, version R", tmntu_files, sizeof tmntu_files / sizeof *tmntu_files},
+    {"tmntua", "Teenage Mutant Ninja Turtles", "US 4 Players, version N", tmntua_files, sizeof tmntua_files / sizeof *tmntua_files},
+    {"tmntub", "Teenage Mutant Ninja Turtles", "US 4 Players, version J", tmntub_files, sizeof tmntub_files / sizeof *tmntub_files},
+    {"tmntuc", "Teenage Mutant Ninja Turtles", "US 4 Players, version H", tmntuc_files, sizeof tmntuc_files / sizeof *tmntuc_files},
+    {"tmht", "Teenage Mutant Hero Turtles", "UK 4 Players, version F", tmht_files, sizeof tmht_files / sizeof *tmht_files},
+    {"tmhta", "Teenage Mutant Hero Turtles", "UK 4 Players, version S", tmhta_files, sizeof tmhta_files / sizeof *tmhta_files},
+    {"tmntj", "Teenage Mutant Ninja Turtles", "Japan 4 Players, version 2", tmntj_files, sizeof tmntj_files / sizeof *tmntj_files},
+    {"tmht2p", "Teenage Mutant Hero Turtles", "UK 2 Players, version U", tmht2p_files, sizeof tmht2p_files / sizeof *tmht2p_files},
+    {"tmht2pa", "Teenage Mutant Hero Turtles", "UK 2 Players, version ?", tmht2pa_files, sizeof tmht2pa_files / sizeof *tmht2pa_files},
+    {"tmnt2pj", "Teenage Mutant Ninja Turtles", "Japan 2 Players, version 1", tmnt2pj_files, sizeof tmnt2pj_files / sizeof *tmnt2pj_files},
+    {"tmnt2po", "Teenage Mutant Ninja Turtles", "Oceania 2 Players, version ?", tmnt2po_files, sizeof tmnt2po_files / sizeof *tmnt2po_files},
+};
+const int tmnt_n_sets = sizeof tmnt_sets / sizeof *tmnt_sets;

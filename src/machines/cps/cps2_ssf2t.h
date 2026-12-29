@@ -1,0 +1,29 @@
+/*
+ * frank-arcade — Super Street Fighter II Turbo on the CPS-2 board: what is its own.
+ *
+ * After MAME's cps2.cpp (Paul Leaman, Razoola and others; BSD-3-Clause).
+ *
+ * Copyright (c) 2026 Mikhail Matveev <xtreme@rh1.tech>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+#pragma once
+
+#define GAME_ID "ssf2t"
+#define GAME_TITLE "Super Street Fighter II Turbo"
+#define GAME_MAKER "Capcom, 1994"
+#define GAME_ACCENT {0xe0, 0x80, 0x20}
+#define GAME_PLAYERS 2
+#define GAME_BUTTONS 6
+#define GAME_BUTTON {"Jab punch", "Strong punch", "Fierce punch", "Short kick", "Forward kick", "Roundhouse kick"}
+
+#define CPS2_SETS 1
+#define MAIN_SIZE 0x380000u
+#define TILES_SIZE 0x1000000u
+#define SAMPLES_SIZE 0x400000u
+#define Z80_SIZE 0x40000u
+#define OP_SIZE 0xd4000u              /* its code; and the KBs further on that have some (cps2.c) */
+#define OP_MORE \
+    0x39f, 0x3a6, 0x43f, 0x440, 0x459, 0x47a, 0x4a0, 0x4c2, 0x4c3, 0x4e2, 0x4e3, 0x508, 0x509, 0x52d, 0x52e, \
+    0x54c, 0x56d, 0x582, 0x59f, 0x5a0, 0x5bb, 0x5de, 0x5f9, 0x5fa, 0x618, 0x619, 0x63c, 0x63d, 0x64f, 0x69d, \
+    0x69e, 0x6b6, 0x6d4, 0x6f7, 0x717, 0x732, 0x733, 0x756, 0x778, 0x779, 0x794, 0x7b3, 0x7c7, 0x7c8, 0x7e2, \
+    0x7fc, 0x7fd, 0x81d, 0x838, 0x855, 0x856, 0xadd, 0xade, 0xadf, 0xbe6, 0xbe7

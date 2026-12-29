@@ -1,0 +1,236 @@
+{
+  "$schema": "https://raw.githubusercontent.com/rh1tech/frank-firmware/main/schema/firmware.schema.json",
+  "schema": 1,
+  "slug": "frank-arcade",
+  "name": "FRANK Arcade",
+  "category": "game",
+  "authors": [
+    "Mikhail Matveev"
+  ],
+  "text": {
+    "en": {
+      "excerpt": "Arcade machines, a firmware for each.",
+      "summary": "Plays arcade machines, a firmware for each: Konami's two Teenage Mutant Ninja Turtles, Sunset Riders and X-Men, Midway's Mortal Kombat 1 to 3, Ultimate Mortal Kombat 3 and NBA Jam, and 27 of Capcom's, from 1942 (1984) to 1944: The Loop Master (2000), with Street Fighter II, Final Fight, Ghouls'n Ghosts, Strider, Alien vs. Predator and Marvel vs. Capcom. The machine's ROMs, a MAME zip, go in /arcade/roms on the SD card."
+    }
+  },
+  "screenshots": [],
+  "entries": [
+    {
+      "id": "tmnt",
+      "title": "Teenage Mutant Ninja Turtles",
+      "description": "Konami's arcade machine of 1989, for up to four players. tmnt.zip goes in /arcade/roms.",
+      "launcher": false
+    },
+    {
+      "id": "umk3",
+      "title": "Ultimate Mortal Kombat 3",
+      "description": "Midway's arcade machine of 1995, for two players. umk3r10.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "sf2ce",
+      "title": "Street Fighter II' Champion Edition",
+      "description": "Capcom's arcade machine of 1992, for two players. sf2ceua.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "avsp",
+      "title": "Alien vs. Predator",
+      "description": "Capcom's arcade machine of 1994, for up to three players. avsp.zip goes in /arcade/roms. Its first start packs the graphics and samples into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "1942",
+      "title": "1942",
+      "description": "Capcom's arcade machine of 1984, for two players. 1942.zip goes in /arcade/roms.",
+      "launcher": false
+    },
+    {
+      "id": "1943",
+      "title": "1943: The Battle of Midway",
+      "description": "Capcom's arcade machine of 1987, for two players. 1943.zip goes in /arcade/roms.",
+      "launcher": false
+    },
+    {
+      "id": "ghouls",
+      "title": "Ghouls'n Ghosts",
+      "description": "Capcom's arcade machine of 1988, for two players. ghouls.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "strider",
+      "title": "Strider",
+      "description": "Capcom's arcade machine of 1989, for two players. strider.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "ffight",
+      "title": "Final Fight",
+      "description": "Capcom's arcade machine of 1989, for two players. ffight.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "1941",
+      "title": "1941: Counter Attack",
+      "description": "Capcom's arcade machine of 1990, for two players. 1941.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "mercs",
+      "title": "Mercs",
+      "description": "Capcom's arcade machine of 1990, for up to three players. mercs.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "msword",
+      "title": "Magic Sword",
+      "description": "Capcom's arcade machine of 1990, for two players. msword.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "captcomm",
+      "title": "Captain Commando",
+      "description": "Capcom's arcade machine of 1991, for up to four players. captcomm.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "knights",
+      "title": "Knights of the Round",
+      "description": "Capcom's arcade machine of 1991, for up to three players. knights.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "kod",
+      "title": "The King of Dragons",
+      "description": "Capcom's arcade machine of 1991, for up to three players. kod.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "wof",
+      "title": "Warriors of Fate",
+      "description": "Capcom's arcade machine of 1992, for up to three players. wof.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "dino",
+      "title": "Cadillacs and Dinosaurs",
+      "description": "Capcom's arcade machine of 1993, for up to three players. dino.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "punisher",
+      "title": "The Punisher",
+      "description": "Capcom's arcade machine of 1993, for two players. punisher.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "slammast",
+      "title": "Saturday Night Slam Masters",
+      "description": "Capcom's arcade machine of 1993, for up to four players. slammast.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "ddtod",
+      "title": "Dungeons & Dragons: Tower of Doom",
+      "description": "Capcom's arcade machine of 1993, for up to four players. ddtod.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "19xx",
+      "title": "19XX: The War Against Destiny",
+      "description": "Capcom's arcade machine of 1996, for two players. 19xx.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "batcir",
+      "title": "Battle Circuit",
+      "description": "Capcom's arcade machine of 1997, for up to four players. batcir.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "1944",
+      "title": "1944: The Loop Master",
+      "description": "Eighting's arcade machine of 2000 on Capcom's board, for two players. 1944.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "ssf2",
+      "title": "Super Street Fighter II",
+      "description": "Capcom's arcade machine of 1993, for two players. ssf2.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "ssf2t",
+      "title": "Super Street Fighter II Turbo",
+      "description": "Capcom's arcade machine of 1994, for two players. ssf2t.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "xmvsf",
+      "title": "X-Men vs. Street Fighter",
+      "description": "Capcom's arcade machine of 1996, for two players. xmvsf.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "vsav",
+      "title": "Vampire Savior",
+      "description": "Capcom's arcade machine of 1997, for two players. vsav.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "mvsc",
+      "title": "Marvel vs. Capcom",
+      "description": "Capcom's arcade machine of 1998, for two players. mvsc.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "sfa3",
+      "title": "Street Fighter Alpha 3",
+      "description": "Capcom's arcade machine of 1998, for two players. sfa3.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "mk",
+      "title": "Mortal Kombat",
+      "description": "Midway's arcade machine of 1992, for two players. mk.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "nbajam",
+      "title": "NBA Jam",
+      "description": "Midway's arcade machine of 1993, for up to four players. nbajam.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "mk2",
+      "title": "Mortal Kombat II",
+      "description": "Midway's arcade machine of 1993, for two players. mk2.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "mk3",
+      "title": "Mortal Kombat 3",
+      "description": "Midway's arcade machine of 1995, for two players. mk3.zip goes in /arcade/roms. Its first start packs the graphics into the flash.",
+      "launcher": false
+    },
+    {
+      "id": "ssriders",
+      "title": "Sunset Riders",
+      "description": "Konami's arcade machine of 1991, for up to four players. ssriders.zip goes in /arcade/roms.",
+      "launcher": false
+    },
+    {
+      "id": "tmnt2",
+      "title": "Teenage Mutant Ninja Turtles: Turtles in Time",
+      "description": "Konami's arcade machine of 1991, for up to four players. tmnt2.zip goes in /arcade/roms.",
+      "launcher": false
+    },
+    {
+      "id": "xmen",
+      "title": "X-Men",
+      "description": "Konami's arcade machine of 1992, for up to four players. xmen.zip goes in /arcade/roms. Its first start puts the sprites into the flash.",
+      "launcher": false
+    }
+  ],
+  "psram": "required"
+}
