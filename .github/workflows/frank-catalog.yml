@@ -14,4 +14,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: rh1tech/frank-firmware@v1
+      - uses: rh1tech/frank-firmware@main   # (v1 takes 24 entries at most)
